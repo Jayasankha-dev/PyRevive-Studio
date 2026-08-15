@@ -1,3 +1,6 @@
+<img width="1920" height="1046" alt="Capture" src="https://github.com/user-attachments/assets/ac0e2642-eeac-41cf-b905-c2544c4a896a" />
+
+
 # 🖥️ PyRevive Studio (Flask + PyWebView)
 
 A lightweight, modern desktop application built using **Python (Flask)** for the backend and **HTML/CSS/JavaScript** for the frontend, packaged natively using **PyWebView** so it runs seamlessly as a standalone desktop app without needing a web browser window.
