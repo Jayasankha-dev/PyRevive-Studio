@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PyRevive Studio - All-in-One Extractor & Decompiler</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 480px;
+            text-align: center;
+        }
+        h2 { color: #38bdf8; margin-bottom: 15px; }
+        p { color: #94a3b8; font-size: 13px; margin-bottom: 8px; text-align: left; }
+        button {
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        button:hover { background-color: #0284c7; }
+        .btn-secondary { background-color: #10b981; }
+        .btn-secondary:hover { background-color: #059669; }
+        #status {
+            margin-top: 15px;
+            font-size: 12px;
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 6px;
+            min-height: 55px;
+            text-align: left;
+            color: #cbd5e1;
+            word-break: break-all;
+            max-height: 120px;
+            overflow-y: auto;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>PyRevive Studio</h2>
+        
+        <p>Step 1: Extract PyInstaller .exe Archive</p>
+        <button onclick="startExtraction()">Select .exe & Extract</button>
+        
+        <p>Step 2: Select main.pyc & Decompile with PyLingual</p>
+        <button class="btn-secondary" onclick="selectPycFile()">Select .pyc & Recover Code</button>
+        
+        <div id="status">Status: Ready...</div>
+    </div>
+
+    <script>
+        async function startExtraction() {
+            document.getElementById("status").innerText = "Status: Extracting .exe archive...";
+            try {
+                let result = await pywebview.api.select_and_extract();
+                document.getElementById("status").innerText = result;
+            } catch (error) {
+                document.getElementById("status").innerText = "Error: " + error;
+            }
+        }
+
+        async function selectPycFile() {
+            document.getElementById("status").innerText = "Status: Running PyLingual decompiler...";
+            try {
+                let result = await pywebview.api.select_and_convert_pyc();
+                document.getElementById("status").innerText = result;
+            } catch (error) {
+                document.getElementById("status").innerText = "Error: " + error;
+            }
+        }
+    </script>
+</body>
+</html>
