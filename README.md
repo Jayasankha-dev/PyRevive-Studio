@@ -67,4 +67,4 @@ Once the build process completes successfully, you will find your standalone `ap
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License].
+This project is open-source and available under the [MIT License](https://github.com/Jayasankha-dev/PyRevive-Studio/tree/main?tab=MIT-1-ov-file)
